@@ -4,12 +4,14 @@ import cors from "cors";
 import mongoose from "mongoose";
 import authRoutes from "./routes/auth.js";
 import datasetRoutes from "./routes/datasets.js";
+import runRoutes from "./routes/runs.js";
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/datasets", datasetRoutes);
+app.use("/api/runs", runRoutes);
 
 app.get("/health", (req, res) => {
   res.json({ status: "ok" });
