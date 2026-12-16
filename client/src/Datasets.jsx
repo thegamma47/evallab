@@ -29,7 +29,7 @@ export default function Datasets() {
   }
 
   async function removeDataset(id) {
-    if (!confirm("Dataset aur uske saare test cases delete honge. Pakka?")) return;
+    if (!confirm("This will delete the dataset and all its test cases. Continue?")) return;
     try {
       await api(`/api/datasets/${id}`, { method: "DELETE" });
       if (selected === id) setSelected(null);
@@ -75,12 +75,12 @@ export default function Datasets() {
       <section className="card">
         <h2>Test cases</h2>
         {!selected ? (
-          <p className="muted">Pehle ek dataset chuno</p>
+          <p className="muted">Select a dataset first</p>
         ) : (
           <>
             <form onSubmit={addCase} className="col">
-              <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Input (sawal)" required />
-              <input value={expected} onChange={(e) => setExpected(e.target.value)} placeholder="Expected (sahi jawab)" required />
+              <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Input (question)" required />
+              <input value={expected} onChange={(e) => setExpected(e.target.value)} placeholder="Expected answer" required />
               <button>Add test case</button>
             </form>
             <table>

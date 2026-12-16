@@ -39,14 +39,14 @@ router.post("/", async (req, res) => {
   const remaining = await getRemaining(req.userId);
   if (needed > remaining) {
     return res.status(429).json({
-      error: "Daily demo quota khatam. Kal aana.",
+      error: "Daily demo quota reached. Please try again tomorrow.",
       needed,
       remaining,
     });
   }
   const globalRemaining = await getGlobalRemaining();
 if (needed > globalRemaining) {
-  return res.status(429).json({ error: "Demo ka daily quota khatam ho gaya. Kal aana." });
+  return res.status(429).json({ error: "Daily demo quota reached. Please try again tomorrow." });
 }
   await consume(req.userId, needed);
 

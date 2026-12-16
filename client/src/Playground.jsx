@@ -46,7 +46,7 @@ export default function Playground() {
 
         <label>Dataset</label>
         <select value={datasetId} onChange={(e) => setDatasetId(e.target.value)}>
-          {datasets.length === 0 && <option value="">Pehle Datasets tab mein dataset banao</option>}
+          {datasets.length === 0 && <option value="">Create a dataset in the Datasets tab first</option>}
           {datasets.map((d) => <option key={d._id} value={d._id}>{d.name}</option>)}
         </select>
 

@@ -22,7 +22,7 @@ export default function Auth({ onDone }) {
   return (
     <div className="wrap narrow">
       <h1>EvalLab</h1>
-      <p className="muted">Prompts ko models par test karo, side by side.</p>
+      <p className="muted">Test prompts across models, side by side.</p>
       <form onSubmit={submit} className="card col">
         <h2>{mode === "login" ? "Login" : "Signup"}</h2>
         <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
@@ -30,7 +30,7 @@ export default function Auth({ onDone }) {
         <button>{mode === "login" ? "Login" : "Create account"}</button>
         {error && <p className="error">{error}</p>}
         <p className="muted link" onClick={() => setMode(mode === "login" ? "signup" : "login")}>
-          {mode === "login" ? "Naya account banao" : "Already account hai? Login"}
+          {mode === "login" ? "Create a new account" : "Already have an account? Log in"}
         </p>
       </form>
     </div>
