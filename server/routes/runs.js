@@ -4,7 +4,7 @@ import Dataset from "../models/Dataset.js";
 import TestCase from "../models/TestCase.js";
 import Run from "../models/Run.js";
 import { requireAuth } from "../middleware/auth.js";
-import { getRemaining, consume, dailyLimit } from "../middleware/dailyLimit.js";
+import { getRemaining, consume, dailyLimit, getGlobalRemaining } from "../middleware/dailyLimit.js";
 import { callModel } from "../services/llm.js";
 
 const router = Router();
@@ -44,6 +44,10 @@ router.post("/", async (req, res) => {
       remaining,
     });
   }
+  const globalRemaining = await getGlobalRemaining();
+if (needed > globalRemaining) {
+  return res.status(429).json({ error: "Demo ka daily quota khatam ho gaya. Kal aana." });
+}
   await consume(req.userId, needed);
 
   const results = [];

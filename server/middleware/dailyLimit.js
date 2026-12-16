@@ -15,3 +15,12 @@ export async function consume(userId, n) {
     { upsert: true }
   );
 }
+export const globalLimit = () => Number(process.env.GLOBAL_DAILY_LIMIT || 300);
+
+export async function getGlobalRemaining() {
+  const r = await Usage.aggregate([
+    { $match: { date: today() } },
+    { $group: { _id: null, total: { $sum: "$count" } } },
+  ]);
+  return Math.max(0, globalLimit() - (r[0]?.total || 0));
+}

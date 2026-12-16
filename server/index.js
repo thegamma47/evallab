@@ -7,7 +7,8 @@ import datasetRoutes from "./routes/datasets.js";
 import runRoutes from "./routes/runs.js";
 
 const app = express();
-app.use(cors());
+const origins = process.env.CLIENT_ORIGIN ? process.env.CLIENT_ORIGIN.split(",") : true;
+app.use(cors({ origin: origins }));
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/datasets", datasetRoutes);
