@@ -1,0 +1,30 @@
+body { margin: 0; background: #0f1115; color: #e6e8ee; font-family: system-ui, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 24px; }
+.narrow { max-width: 420px; }
+header, .between { display: flex; justify-content: space-between; align-items: center; }
+nav { display: flex; gap: 8px; }
+h1 { margin: 0 0 8px; }
+h2 { margin: 0 0 12px; font-size: 18px; }
+.card { background: #171a21; border: 1px solid #262b36; border-radius: 10px; padding: 16px; margin-top: 16px; }
+.grid { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; }
+.col { display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+input, select, textarea { background: #0f1115; color: inherit; border: 1px solid #2d3340; border-radius: 6px; padding: 8px; font: inherit; }
+button { background: #4f7cff; color: white; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; font: inherit; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.ghost { background: transparent; border: 1px solid #2d3340; color: #aab; }
+button.on { background: #2b3550; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #262b36; vertical-align: top; }
+.list { list-style: none; padding: 0; margin: 12px 0 0; }
+.list li { display: flex; justify-content: space-between; align-items: center; padding: 8px; border-radius: 6px; cursor: pointer; }
+.list li.sel { background: #222838; }
+.muted { color: #8a90a0; font-size: 13px; }
+.link { cursor: pointer; text-decoration: underline; }
+.error { color: #ff6b6b; }
+.badge { background: #222838; padding: 4px 10px; border-radius: 99px; font-size: 13px; }
+.stat { background: #0f1115; border: 1px solid #262b36; border-radius: 8px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; }
+.pass { background: rgba(60, 200, 120, 0.08); }
+.fail { background: rgba(255, 90, 90, 0.08); }
+.check { display: flex; gap: 6px; align-items: center; font-size: 14px; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
