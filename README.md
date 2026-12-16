@@ -7,6 +7,8 @@ Test one prompt on two LLMs side by side and score the outputs against your own 
 
 > The API runs on a free tier and sleeps when idle. The first request can take up to 50 seconds.
 
+![Playground](docs/playground.png)
+
 ## What it does
 
 1. Sign up and log in (JWT auth)
